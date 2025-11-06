@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  font-family: var(--font-mona-sans), sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+body {
+  font-family: var(--font-mona-sans), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* globals.css */
+
+/* Keyframes untuk pergeseran gradien */
+@keyframes gradient-shift {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Kelas kustom untuk menerapkan animasi latar belakang */
+.animate-soft-gradient-bg {
+  background: linear-gradient(-45deg,
+      #000000 0%,
+      /* Hitam Penuh */
+      #1f0a35 25%,
+      /* Aksen Ungu Gelap */
+      #000000 50%,
+      /* Hitam Penuh */
+      #0a1f35 75%,
+      /* Aksen Biru Gelap */
+      #000000 100%
+      /* Hitam Penuh */
+    );
+  background-size: 400% 400%;
+  animation: gradient-shift 20s ease infinite;
+}
+
+
+/* app/globals.css (Harus ada untuk auto-scroll) */
+
+/* --- Keyframes untuk Auto-Scrolling Horizontal --- */
+@keyframes auto-scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    /* Menggeser setengah lebar strip */
+    transform: translateX(-50%);
+  }
+}
+
+/* Kelas untuk strip skill yang akan bergerak */
+.skill-scroll-strip {
+  /* Durasi dan kecepatan Linear (konstan), berulang tak terbatas */
+  animation: auto-scroll 45s linear infinite;
+}
+
+/* Menghentikan animasi saat kursor diarahkan ke atas strip */
+.skill-scroll-strip:hover {
+  animation-play-state: paused;
 }
